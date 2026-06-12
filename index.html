@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alguém Especial ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0a0a0a;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+        .font-romantic {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-serif-romantic {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Barra de rolagem personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #991b1b;
+            border-radius: 3px;
+        }
+        /* Efeitos de brilho */
+        .glow-red {
+            box-shadow: 0 0 25px rgba(220, 38, 38, 0.45);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+        }
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(18, 18, 18, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+        }
+        /* Animações */
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        .pulse-heart {
+            animation: pulse-slow 2.5s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating-card {
+            animation: float 4s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex flex-col items-center justify-between">
+
+    <!-- Canvas para Pétalas de Rosas e Corações Caindo -->
+    <canvas id="roseCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Cabeçalho Minimalista -->
+    <header class="w-full max-w-6xl mx-auto px-6 py-5 flex justify-between items-center z-10 relative">
+        <div class="flex items-center gap-2">
+            <span class="text-red-500 font-romantic text-3xl tracking-wider text-glow">Com carinho...</span>
+        </div>
+        <div class="text-red-500/40 text-xs tracking-widest uppercase">
+            Especial
+        </div>
+    </header>
+
+    <!-- Secção Principal -->
+    <main class="w-full max-w-4xl px-4 py-8 flex-grow flex flex-col items-center justify-center z-10 relative">
+        
+        <!-- Introdução -->
+        <div class="text-center mb-12">
+            <span class="text-red-500 font-romantic text-4xl md:text-5xl block mb-2 text-glow">Hoje é um dia especial</span>
+            <h1 class="font-serif-romantic text-3xl md:text-6xl font-bold tracking-wide text-neutral-100 uppercase">
+                Feliz Dia dos <span class="text-red-600 block sm:inline">Namorados</span>
+            </h1>
+            <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-red-600 to-transparent mx-auto mt-4"></div>
+            <p class="text-neutral-400 text-sm md:text-base max-w-md mx-auto mt-4 font-light">
+                Embora não namoremos, tu és uma das pessoas mais incríveis e essenciais da minha vida. Não podia deixar este dia passar sem te lembrar disso.
+            </p>
+        </div>
+
+        <!-- ENVELOPE INTERATIVO DA CARTA -->
+        <div class="w-full max-w-lg mb-16 px-4" id="envelopeSection">
+            <div id="envelope" class="glass-card rounded-2xl p-6 md:p-8 cursor-pointer hover:border-red-500/50 transition-all duration-500 text-center relative group overflow-hidden shadow-2xl">
+                <div class="absolute inset-0 bg-gradient-to-b from-red-600/5 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 pointer-events-none"></div>
+                
+                <div class="mb-6 flex justify-center">
+                    <div class="w-16 h-16 bg-red-950/40 rounded-full flex items-center justify-center border border-red-500/30 group-hover:scale-110 transition-all duration-500 shadow-lg shadow-red-900/20">
+                        <i data-lucide="mail-open" class="w-8 h-8 text-red-500 group-hover:hidden"></i>
+                        <i data-lucide="heart" class="w-8 h-8 text-red-500 hidden group-hover:block pulse-heart text-glow"></i>
+                    </div>
+                </div>
+
+                <h3 class="font-serif-romantic text-xl md:text-2xl mb-2 text-neutral-200">Tens uma carta especial</h3>
+                <p class="text-neutral-400 text-xs md:text-sm font-light mb-6">Feita com palavras sinceras e guardada com muito afeto. Clica abaixo para abrir.</p>
+                
+                <button onclick="openLetter()" class="relative inline-flex items-center gap-2 bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-red-500 text-white font-semibold px-6 py-3 rounded-full text-sm tracking-wider transition-all duration-300 transform active:scale-95 shadow-lg shadow-red-950/50">
+                    Abrir Mensagem
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- CARTA ABERTA (Escondida por padrão) -->
+            <div id="letterCard" class="hidden glass-card rounded-2xl p-6 md:p-10 transition-all duration-700 shadow-2xl relative border-red-500/40">
+                <div class="absolute top-4 right-4">
+                    <button onclick="closeLetter()" class="text-neutral-400 hover:text-red-500 transition-colors">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                    <span class="font-romantic text-2xl text-red-400">Minha querida amiga e eterna crush,</span>
+                </div>
+
+                <div class="space-y-4 text-neutral-300 text-sm md:text-base leading-relaxed font-light font-serif-romantic italic">
+                    <p>
+                        Às vezes, a vida coloca-nos a quilómetros de distância, mas a mente e o coração encontram formas subtis de encurtar esse espaço. Sabes bem o quanto és especial para mim e o carinho imenso que guardo por ti.
+                    </p>
+                    <p>
+                        Mesmo sem namorarmos, hoje é um dia sobre conexão, afeto e demonstrar o quanto valorizamos quem nos faz bem. Cada conversa nossa, cada riso e cada pequeno detalhe que partilhamos faz com que a distância pareça apenas um detalhe temporário.
+                    </p>
+                    <p>
+                        Quero que saibas que, independentemente do tempo ou da distância, tens um espaço inteiramente teu nos meus pensamentos mais bonitos. Obrigado por seres essa pessoa tão incrível e luz na minha rotina.
+                    </p>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-red-950/50 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div>
+                        <p class="text-xs text-neutral-500 uppercase tracking-widest">Feito com carinho por</p>
+                        <p class="font-romantic text-2xl text-red-500 text-glow">Alguém que te admira muito</p>
+                    </div>
+                    <button onclick="scrollToRoses()" class="flex items-center gap-2 text-xs text-red-400 hover:text-red-300 transition-all">
+                        Ver o teu presente <i data-lucide="arrow-down" class="w-4 h-4 animate-bounce"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- SEÇÃO DO BUQUÊ DE ROSAS -->
+        <section id="rosesSection" class="w-full max-w-2xl mb-16 scroll-mt-24 px-4">
+            <div class="glass-card rounded-2xl p-6 md:p-8 flex flex-col items-center text-center floating-card border-red-600/30 relative">
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-red-700 text-white text-[10px] font-semibold tracking-widest uppercase px-4 py-1 rounded-full shadow-md shadow-red-900/30">
+                    O Teu Presente Virtual
+                </div>
+
+                <!-- Buquê em SVG vetorial de alta qualidade -->
+                <div class="w-48 h-48 md:w-56 md:h-56 my-4 flex items-center justify-center relative">
+                    <div class="absolute w-32 h-32 bg-red-600/10 rounded-full blur-2xl"></div>
+                    <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-[0_10px_15px_rgba(220,38,38,0.3)]" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 100 130 L 70 190 L 130 190 Z" fill="#171717" stroke="#dc2626" stroke-width="1.5" />
+                        <path d="M 100 130 L 50 160 L 100 195 L 150 160 Z" fill="#262626" stroke="#991b1b" stroke-width="1" />
+                        <path d="M 60 100 Q 40 85 55 70 Q 70 85 60 100" fill="#065f46" opacity="0.9" />
+                        <path d="M 140 100 Q 160 85 145 70 Q 130 85 140 100" fill="#065f46" opacity="0.9" />
+                        <path d="M 100 80 Q 100 50 115 60 Q 115 80 100 80" fill="#065f46" opacity="0.9" />
+                        <path d="M 85 110 Q 60 120 70 135 Q 90 125 85 110" fill="#065f46" opacity="0.9" />
+                        <path d="M 115 110 Q 140 120 130 135 Q 110 125 115 110" fill="#065f46" opacity="0.9" />
+                        <path d="M 80 120 L 100 170" stroke="#047857" stroke-width="3" stroke-linecap="round" />
+                        <path d="M 100 110 L 100 175" stroke="#065f46" stroke-width="3.5" stroke-linecap="round" />
+                        <path d="M 120 120 L 100 170" stroke="#047857" stroke-width="3" stroke-linecap="round" />
+                        
+                        <!-- Rosas Vermelhas -->
+                        <g transform="translate(65, 95)"><circle cx="0" cy="0" r="18" fill="#991b1b" /><circle cx="0" cy="0" r="15" fill="#b91c1c" /><path d="M -10 -5 Q 0 -15 10 -5 Q 15 5 0 12 Q -15 5 -10 -5 Z" fill="#dc2626" /><path d="M -5 -2 Q 0 -8 5 -2 Q 8 2 0 7 Q -8 2 -5 -2 Z" fill="#ef4444" /><circle cx="0" cy="0" r="3" fill="#f87171" /></g>
+                        <g transform="translate(135, 95)"><circle cx="0" cy="0" r="18" fill="#991b1b" /><circle cx="0" cy="0" r="15" fill="#b91c1c" /><path d="M -10 -5 Q 0 -15 10 -5 Q 15 5 0 12 Q -15 5 -10 -5 Z" fill="#dc2626" /><path d="M -5 -2 Q 0 -8 5 -2 Q 8 2 0 7 Q -8 2 -5 -2 Z" fill="#ef4444" /><circle cx="0" cy="0" r="3" fill="#f87171" /></g>
+                        <g transform="translate(100, 75)"><circle cx="0" cy="0" r="22" fill="#7f1d1d" /><circle cx="0" cy="0" r="18" fill="#991b1b" /><path d="M -12 -7 Q 0 -18 12 -7 Q 18 5 0 15 Q -18 5 -12 -7 Z" fill="#b91c1c" /><path d="M -8 -4 Q 0 -10 8 -4 Q 10 3 0 9 Q -10 3 -8 -4 Z" fill="#dc2626" /><circle cx="0" cy="1" r="4" fill="#ef4444" /></g>
+                        <g transform="translate(100, 110)"><circle cx="0" cy="0" r="20" fill="#7f1d1d" /><circle cx="0" cy="0" r="16" fill="#991b1b" /><path d="M -10 -5 Q 0 -15 10 -5 Q 15 5 0 12 Q -15 5 -10 -5 Z" fill="#dc2626" /><path d="M -6 -2 Q 0 -8 6 -2 Q 8 2 0 7 Q -8 2 -6 -2 Z" fill="#ef4444" /><circle cx="0" cy="0" r="3" fill="#f87171" /></g>
+                        <g transform="translate(75, 70)"><circle cx="0" cy="0" r="15" fill="#991b1b" /><path d="M -8 -4 Q 0 -12 8 -4 Q 12 4 0 10 Q -12 4 -8 -4 Z" fill="#b91c1c" /><circle cx="0" cy="0" r="2" fill="#dc2626" /></g>
+                        <g transform="translate(125, 70)"><circle cx="0" cy="0" r="15" fill="#991b1b" /><path d="M -8 -4 Q 0 -12 8 -4 Q 12 4 0 10 Q -12 4 -8 -4 Z" fill="#b91c1c" /><circle cx="0" cy="0" r="2" fill="#dc2626" /></g>
+                        
+                        <path d="M 85 160 Q 100 170 115 160" stroke="#ef4444" stroke-width="6" fill="none" stroke-linecap="round" />
+                        <path d="M 100 165 Q 85 185 80 195" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round" />
+                        <path d="M 100 165 Q 115 185 120 195" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round" />
+                        <circle cx="100" cy="165" r="5" fill="#f87171" />
+                    </svg>
+                </div>
+
+                <!-- Mensagem Personalizada do Buquê -->
+                <div class="px-2 md:px-6 mt-4">
+                    <p class="font-serif-romantic text-lg md:text-xl text-neutral-100 italic leading-relaxed font-semibold">
+                        "Eu só não te mandei porque não tenho seu endereço, mas como moramos a distância eu fiz assim para que você veja que as vezes eu falo sério."
+                    </p>
+                    <div class="mt-4 flex items-center justify-center gap-2 text-red-500 text-xs tracking-wider uppercase">
+                        <i data-lucide="map-pin" class="w-4 h-4"></i>
+                        <span>Encurtando distâncias com carinho</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO INTERATIVA: MOTIVOS -->
+        <section class="w-full max-w-2xl px-4 mb-8">
+            <h2 class="text-center font-serif-romantic text-2xl mb-8 text-neutral-200">
+                Coisas que tornam você <span class="text-red-500 text-glow font-romantic text-3xl">Única</span> para mim
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass-card p-5 rounded-xl hover:border-red-500/60 transition-all duration-300 cursor-pointer group text-center" onclick="revealReason(1)">
+                    <div class="w-10 h-10 mx-auto mb-3 bg-red-950/30 rounded-full flex items-center justify-center border border-red-500/20 group-hover:scale-110 transition-all">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-red-400"></i>
+                    </div>
+                    <span class="text-xs text-neutral-400 uppercase tracking-widest block mb-1">Qualidade #1</span>
+                    <h4 class="font-serif-romantic text-base font-semibold text-neutral-200 mb-2">A tua Presença</h4>
+                    <p id="reason1" class="text-xs text-neutral-400 max-h-0 overflow-hidden transition-all duration-500 font-light">
+                        A tua habilidade de tornar os meus dias comuns em momentos muito mais leves e felizes apenas enviando uma mensagem.
+                    </p>
+                    <span id="clickLabel1" class="text-[10px] text-red-500 group-hover:underline">Clica para ler</span>
+                </div>
+
+                <div class="glass-card p-5 rounded-xl hover:border-red-500/60 transition-all duration-300 cursor-pointer group text-center" onclick="revealReason(2)">
+                    <div class="w-10 h-10 mx-auto mb-3 bg-red-950/30 rounded-full flex items-center justify-center border border-red-500/20 group-hover:scale-110 transition-all">
+                        <i data-lucide="message-circle" class="w-5 h-5 text-red-400"></i>
+                    </div>
+                    <span class="text-xs text-neutral-400 uppercase tracking-widest block mb-1">Qualidade #2</span>
+                    <h4 class="font-serif-romantic text-base font-semibold text-neutral-200 mb-2">As nossas Conversas</h4>
+                    <p id="reason2" class="text-xs text-neutral-400 max-h-0 overflow-hidden transition-all duration-500 font-light">
+                        A sintonia incrível de podermos falar sobre tudo e sentir que o tempo voa quando estou focado em ti.
+                    </p>
+                    <span id="clickLabel2" class="text-[10px] text-red-500 group-hover:underline">Clica para ler</span>
+                </div>
+
+                <div class="glass-card p-5 rounded-xl hover:border-red-500/60 transition-all duration-300 cursor-pointer group text-center" onclick="revealReason(3)">
+                    <div class="w-10 h-10 mx-auto mb-3 bg-red-950/30 rounded-full flex items-center justify-center border border-red-500/20 group-hover:scale-110 transition-all">
+                        <i data-lucide="heart" class="w-5 h-5 text-red-400"></i>
+                    </div>
+                    <span class="text-xs text-neutral-400 uppercase tracking-widest block mb-1">Qualidade #3</span>
+                    <h4 class="font-serif-romantic text-base font-semibold text-neutral-200 mb-2">O teu Sorriso</h4>
+                    <p id="reason3" class="text-xs text-neutral-400 max-h-0 overflow-hidden transition-all duration-500 font-light">
+                        Mesmo à distância, imaginar a tua felicidade e o teu sorriso é capaz de iluminar todo o meu dia de uma forma única.
+                    </p>
+                    <span id="clickLabel3" class="text-[10px] text-red-500 group-hover:underline">Clica para ler</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast de Notificação -->
+        <div id="toast" class="fixed bottom-6 right-6 glass-card border-red-500 px-5 py-3.5 rounded-lg shadow-2xl opacity-0 translate-y-10 transition-all duration-500 flex items-center gap-3 z-50 pointer-events-none">
+            <div class="w-6 h-6 bg-red-950/50 rounded-full flex items-center justify-center border border-red-500/40">
+                <i data-lucide="heart-handshake" class="w-3.5 h-3.5 text-red-400"></i>
+            </div>
+            <span id="toastMessage" class="text-xs font-semibold text-neutral-200"></span>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="w-full max-w-6xl mx-auto px-6 py-8 border-t border-neutral-900/80 text-center text-xs text-neutral-500 flex flex-col sm:flex-row justify-between items-center gap-4 z-10 relative">
+        <p>&copy; 2026. Feito com todo o carinho do mundo.</p>
+        <p class="flex items-center gap-1">
+            Mesmo longe, perto no coração <i data-lucide="heart" class="w-3.5 h-3.5 text-red-600 fill-red-600"></i>
+        </p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Canvas de Pétalas
+        const canvas = document.getElementById('roseCanvas');
+        const ctx = canvas.getContext('2d');
+        let petals = [];
+        const maxPetals = 45;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Petal {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                this.size = Math.random() * 8 + 6;
+                this.speedY = Math.random() * 1.5 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.opacity = Math.random() * 0.5 + 0.4;
+                this.rotation = Math.random() * 360;
+                this.spinSpeed = Math.random() * 2 - 1;
+                const shades = ['#7f1d1d', '#991b1b', '#b91c1c', '#dc2626', '#f43f5e'];
+                this.color = shades[Math.floor(Math.random() * shades.length)];
+                this.type = Math.random() > 0.7 ? 1 : 0;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.spinSpeed;
+                if (this.y > canvas.height + 20) {
+                    this.y = -20;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.globalAlpha = opacity = this.opacity;
+                ctx.fillStyle = this.color;
+                if (this.type === 0) {
+                    ctx.beginPath(); ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-this.size, -this.size, -this.size * 1.5, this.size / 2, 0, this.size);
+                    ctx.bezierCurveTo(this.size * 1.5, this.size / 2, this.size, -this.size, 0, 0); ctx.fill();
+                } else {
+                    ctx.beginPath(); ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-this.size / 2, -this.size / 2, -this.size, 0, 0, this.size);
+                    ctx.bezierCurveTo(this.size, 0, this.size / 2, -this.size / 2, 0, 0); ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initPetals() { for (let i = 0; i < maxPetals; i++) petals.push(new Petal()); }
+        function animatePetals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            petals.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animatePetals);
+        }
+        window.addEventListener('load', () => { initPetals(); animatePetals(); });
+
+        // Abrir/Fechar Carta
+        function openLetter() {
+            document.getElementById('envelope').classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                document.getElementById('envelope').classList.add('hidden');
+                document.getElementById('letterCard').classList.remove('hidden');
+                showToast("Mensagem aberta com carinho ❤️");
+            }, 300);
+        }
+        function closeLetter() {
+            document.getElementById('letterCard').classList.add('hidden');
+            document.getElementById('envelope').classList.remove('hidden');
+            setTimeout(() => { document.getElementById('envelope').classList.remove('scale-95', 'opacity-0'); }, 50);
+        }
+        function scrollToRoses() { document.getElementById('rosesSection').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+        function revealReason(id) {
+            const content = document.getElementById(`reason${id}`);
+            const label = document.getElementById(`clickLabel${id}`);
+            if (content.style.maxHeight && content.style.maxHeight !== '0px') {
+                content.style.maxHeight = '0px'; label.innerText = 'Clica para ler';
+            } else {
+                for (let i = 1; i <= 3; i++) {
+                    document.getElementById(`reason${i}`).style.maxHeight = '0px';
+                    document.getElementById(`clickLabel${i}`).innerText = 'Clica para ler';
+                }
+                content.style.maxHeight = '120px'; label.innerText = 'Fechar';
+                showToast("Espero que isto te traga um belo sorriso!");
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').innerText = message;
+            toast.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            setTimeout(() => { toast.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none'); }, 3500);
+        }
+    </script>
+</body>
+</html>
+
